@@ -1,4 +1,4 @@
-# programa_personal.py
+# Programa_Personal_Evolutivo.py
 from empleado import Empleado, TARIFA_MINIMA
 from registro_semanal import RegistroSemanal, DIAS_SEMANA
 
