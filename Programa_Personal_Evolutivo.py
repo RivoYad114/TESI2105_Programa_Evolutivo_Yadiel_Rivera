@@ -2,7 +2,7 @@
 from empleado import Empleado, TARIFA_MINIMA
 from registro_semanal import RegistroSemanal, DIAS_SEMANA
 from validaciones import pedir_texto, pedir_decimal, pedir_entero, pedir_si_no 
-
+from empleado import EmpleadoRegular, EmpleadoPorContrato, TARIFA_MINIMA
 
 def mostrar_resultados(empleado, registro, pago_total, pago_extra, mensaje_tiempo):
     diferencia_tarifa_minima = empleado.pago_por_hora - TARIFA_MINIMA
@@ -18,11 +18,15 @@ def mostrar_resultados(empleado, registro, pago_total, pago_extra, mensaje_tiemp
 
 def main():
     # 1. Crear el Empleado (se repite si el setter rechaza los datos)
+    tipo = pedir_entero("Tipo de empleado (1=Regular, 2=Por contrato): ", 1, 2)
     while True:
         nombre = pedir_texto("Nombre del empleado: ")
         pago_por_hora = pedir_decimal("Pago por hora ($): ", 0)
         try:
-            empleado = Empleado(nombre, pago_por_hora)
+            if tipo == 1:
+                empleado = EmpleadoRegular(nombre, pago_por_hora)
+            else:
+                empleado = EmpleadoPorContrato(nombre, pago_por_hora)
             break
         except ValueError as error:
             print("Error:", error)
@@ -46,6 +50,8 @@ def main():
     pago_total, pago_extra, mensaje_tiempo = empleado.calcular_pago(registro.total_horas())
     pago_total = round(pago_total, 2)
     mostrar_resultados(empleado, registro, pago_total, pago_extra, mensaje_tiempo)
+
+
     
 if __name__ == "__main__":
     main()
