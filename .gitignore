@@ -1,0 +1,14 @@
+# Archivos generados por Python
+__pycache__/
+*.pyc
+
+# Entornos virtuales
+venv/
+.venv/
+
+# Configuración del editor
+.vscode/
+.idea/
+
+# Archivo generado por el programa al guardar el resumen
+resumen_semanal.txt
