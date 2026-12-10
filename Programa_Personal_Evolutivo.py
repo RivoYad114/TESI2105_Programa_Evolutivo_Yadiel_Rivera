@@ -3,6 +3,7 @@ from empleado import Empleado, TARIFA_MINIMA
 from registro_semanal import RegistroSemanal, DIAS_SEMANA
 from validaciones import pedir_texto, pedir_decimal, pedir_entero, pedir_si_no 
 from empleado import EmpleadoRegular, EmpleadoPorContrato, TARIFA_MINIMA
+from archivos import guardar_resumen, NOMBRE_ARCHIVO
 
 def mostrar_resultados(empleado, registro, pago_total, pago_extra, mensaje_tiempo):
     diferencia_tarifa_minima = empleado.pago_por_hora - TARIFA_MINIMA
@@ -51,7 +52,9 @@ def main():
     pago_total = round(pago_total, 2)
     mostrar_resultados(empleado, registro, pago_total, pago_extra, mensaje_tiempo)
 
-
+    if pedir_si_no("\n¿Deseas guardar el resumen en un archivo? (s/n): "):
+        if guardar_resumen(empleado, registro, pago_total, pago_extra, mensaje_tiempo):
+            print("Resumen guardado en " + NOMBRE_ARCHIVO)
     
 if __name__ == "__main__":
     main()
