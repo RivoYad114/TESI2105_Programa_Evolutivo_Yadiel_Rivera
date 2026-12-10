@@ -1,6 +1,7 @@
 # Programa_Personal_Evolutivo.py
 from empleado import Empleado, TARIFA_MINIMA
 from registro_semanal import RegistroSemanal, DIAS_SEMANA
+from validaciones import pedir_texto, pedir_decimal, pedir_entero, pedir_si_no 
 
 
 def mostrar_resultados(empleado, registro, pago_total, pago_extra, mensaje_tiempo):
@@ -16,24 +17,28 @@ def mostrar_resultados(empleado, registro, pago_total, pago_extra, mensaje_tiemp
 
 
 def main():
-    # 1. Crear el objeto Empleado
-    nombre = input("Nombre del empleado: ")
-    pago_por_hora = float(input("Pago por hora ($): "))
-    empleado = Empleado(nombre, pago_por_hora)
+    # 1. Crear el Empleado (se repite si el setter rechaza los datos)
+    while True:
+        nombre = pedir_texto("Nombre del empleado: ")
+        pago_por_hora = pedir_decimal("Pago por hora ($): ", 0)
+        try:
+            empleado = Empleado(nombre, pago_por_hora)
+            break
+        except ValueError as error:
+            print("Error:", error)
 
-    # 2. Crear el objeto RegistroSemanal y llenarlo
+    # 2. Crear el RegistroSemanal y llenarlo
     registro = RegistroSemanal()
     for dia in DIAS_SEMANA:
-        horas = float(input("Horas trabajadas el " + dia + ": "))
+        horas = pedir_decimal("Horas trabajadas el " + dia + ": ", 0, 24)
         registro.agregar_horas(horas)
 
     registro.mostrar()
 
-    # 3. Corrección opcional (ya no es automática)
-    respuesta = input("\n¿Deseas corregir las horas de algún día? (s/n): ")
-    if respuesta.lower() == "s":
-        indice = int(input("Número del día (0=Lunes ... 4=Viernes): "))
-        horas_nuevas = float(input("Horas corregidas: "))
+    # 3. Corrección opcional
+    if pedir_si_no("\n¿Deseas corregir las horas de algún día? (s/n): "):
+        indice = pedir_entero("Número del día (0=Lunes ... 4=Viernes): ", 0, 4)
+        horas_nuevas = pedir_decimal("Horas corregidas: ", 0, 24)
         registro.corregir_dia(indice, horas_nuevas)
         registro.mostrar()
 
@@ -41,7 +46,6 @@ def main():
     pago_total, pago_extra, mensaje_tiempo = empleado.calcular_pago(registro.total_horas())
     pago_total = round(pago_total, 2)
     mostrar_resultados(empleado, registro, pago_total, pago_extra, mensaje_tiempo)
-
-
+    
 if __name__ == "__main__":
     main()
